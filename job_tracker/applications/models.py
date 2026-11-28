@@ -11,3 +11,18 @@ class JobApplication(models.Model):
     is_active = models.BooleanField(default=True)
     applied_date =models.DateField()
     created_at = models.DateTimeField(auto_now_add=True)
+class Application(models.Model):
+
+    STATUS_CHOICES = [
+        ('applied', 'Applied'),
+        ('interview', 'Interview'),
+        ('selected', 'Selected'),
+        ('rejected', 'Rejected'),
+    ]
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='applied'
+    )
+    
